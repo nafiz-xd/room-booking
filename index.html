@@ -3,86 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Room Booking — Hotel & Guest House Rooms</title>
+<title>Sea Pearl Guest House — Room Booking, Cox's Bazar</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Segoe UI',system-ui,sans-serif; background:#0a1f2e; color:#e0f2fe; min-height:100vh; padding-bottom:60px; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:#0a1f2e; color:#e6f1f6; min-height:100vh; padding-bottom:60px; }
   .wrap { max-width:1060px; margin:0 auto; padding:0 16px; }
-  header { padding:30px 0 8px; text-align:center; }
-  h1 { font-size:30px; }
-  h1 span { color:#38bdf8; }
-  .sub { color:#7dd3fc; margin-top:6px; font-size:14.5px; }
-  .bar { background:#0f2d42; border:1px solid #1c4a68; border-radius:14px; padding:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:20px 0; }
-  label { display:block; font-size:12.5px; color:#7dd3fc; margin-bottom:5px; }
-  input, select { width:100%; padding:10px; border-radius:9px; border:1px solid #1c4a68; background:#0a1f2e; color:#e0f2fe; font-size:14.5px; }
-  .nights { text-align:center; font-size:14px; color:#bae6fd; margin-bottom:14px; }
-  .nights b { color:#38bdf8; font-size:17px; }
+  :focus-visible { outline:2px solid #38bdf8; outline-offset:2px; }
+
+  /* header — left aligned, real wordmark */
+  header { padding:32px 0 8px; display:flex; gap:12px; align-items:flex-start; }
+  .mark { flex:none; width:40px; height:40px; border:1px solid #1c4a68; border-radius:10px; display:flex; align-items:center; justify-content:center; margin-top:4px; }
+  .mark svg { width:24px; height:24px; stroke:#a9c2cd; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  h1 { font-size:30px; font-weight:600; line-height:1.2; }
+  .sub { color:#a9c2cd; margin-top:4px; font-size:15px; line-height:1.5; }
+
+  .bar { background:#0f2d42; border:1px solid #1c4a68; border-radius:12px; padding:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:20px 0; }
+  label { display:block; font-size:13px; font-weight:500; color:#a9c2cd; margin-bottom:4px; }
+  input, select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid #1c4a68; background:#0a1f2e; color:#e6f1f6; font-size:15px; }
+  input:focus, select:focus { border-color:#38bdf8; outline:none; }
+  .nights { font-size:14px; color:#a9c2cd; margin-bottom:16px; }
+  .nights b { color:#e6f1f6; font-weight:600; }
+
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
-  .card { background:#0f2d42; border:1px solid #1c4a68; border-radius:14px; overflow:hidden; transition:transform .15s, border-color .15s; }
-  .card:hover { transform:translateY(-4px); border-color:#38bdf8; }
-  .thumb { height:190px; background:linear-gradient(160deg,#123a54,#0a1f2e); }
+  .card { background:#0f2d42; border:1px solid #1c4a68; border-radius:12px; overflow:hidden; transition:border-color .15s; }
+  .card:hover { border-color:#4d7a94; }
+  .card.featured { grid-column:span 2; }
+  @media (max-width:700px) { .card.featured { grid-column:span 1; } }
+  .thumb { height:192px; background:#123a54; }
+  .card.featured .thumb { height:256px; }
   .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-  .body { padding:16px 18px 18px; }
-  .body h3 { font-size:18px; }
-  .meta { color:#7dd3fc; font-size:13px; margin:4px 0 8px; }
-  .amen { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-  .amen span { font-size:11.5px; background:#0a1f2e; border:1px solid #1c4a68; padding:2px 8px; border-radius:999px; color:#bae6fd; }
-  .price-row { display:flex; justify-content:space-between; align-items:center; }
-  .price { font-size:20px; font-weight:800; }
-  .price small { color:#7dd3fc; font-weight:400; font-size:12.5px; }
-  .book { background:#0284c7; color:#fff; border:none; padding:10px 18px; border-radius:9px; font-weight:700; cursor:pointer; }
-  .rating { color:#fbbf24; font-size:13px; }
-  .empty { text-align:center; color:#7dd3fc; padding:40px 0; grid-column:1/-1; }
-  h2.sec { font-size:21px; margin:30px 0 12px; }
-  .booking { background:#0f2d42; border:1px solid #1c4a68; border-left:4px solid #38bdf8; border-radius:10px; padding:14px 16px; margin-bottom:10px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  .booking .t { font-weight:700; }
-  .booking .d { color:#7dd3fc; font-size:13px; }
-  .cancel { background:#7f1d1d; color:#fecaca; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:700; height:fit-content; }
+  .body { padding:16px; }
+  .body h3 { font-size:18px; font-weight:600; }
+  .meta { color:#a9c2cd; font-size:13px; margin:4px 0 12px; }
+  .amen { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .amen span { font-size:12px; background:#0a1f2e; border:1px solid #1c4a68; padding:3px 8px; border-radius:6px; color:#a9c2cd; }
+  .price-row { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
+  .price { font-size:20px; font-weight:600; }
+  .price small { color:#7d97a5; font-weight:400; font-size:13px; }
+  .receipt { font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; font-size:12px; color:#a9c2cd; margin-top:4px; }
+  .receipt b { color:#38bdf8; font-weight:600; }
+  .book { background:#0284c7; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer; transition:background-color .15s; flex:none; }
+  .book:hover { background:#0369a1; }
+  .rating { color:#d8c49a; font-size:13px; }
+  .empty { text-align:center; color:#a9c2cd; padding:40px 0; grid-column:1/-1; }
+
+  h2.sec { font-size:21px; font-weight:600; margin:32px 0 12px; display:flex; align-items:center; gap:8px; }
+  h2.sec svg { width:20px; height:20px; stroke:#a9c2cd; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .booking { background:#0f2d42; border:1px solid #1c4a68; border-left:4px solid #38bdf8; border-radius:10px; padding:16px; margin-bottom:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .booking .t { font-weight:600; }
+  .booking .d { color:#a9c2cd; font-size:13px; margin-top:4px; }
+  .booking .total { font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; font-weight:600; }
+  .cancel { background:#7f1d1d; color:#fecaca; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:14px; height:fit-content; transition:background-color .15s; }
+  .cancel:hover { background:#991b1b; }
+  .nobook { color:#a9c2cd; font-size:14px; }
+
   /* modal */
   .overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; z-index:40; align-items:center; justify-content:center; padding:16px; }
   .overlay.open { display:flex; }
   .modal { background:#0f2d42; border:1px solid #1c4a68; border-radius:16px; max-width:440px; width:100%; padding:24px; max-height:92vh; overflow-y:auto; }
-  .modal h2 { font-size:20px; margin-bottom:4px; }
-  .sumrow { display:flex; justify-content:space-between; padding:5px 0; font-size:14.5px; }
-  .sumrow.total { border-top:2px solid #38bdf8; margin-top:8px; padding-top:10px; font-weight:800; font-size:16.5px; }
-  .modal input { margin-bottom:10px; }
-  .confirm { width:100%; padding:12px; background:#0284c7; color:#fff; border:none; border-radius:10px; font-weight:800; font-size:15.5px; cursor:pointer; margin-top:8px; }
-  .ghost { width:100%; padding:11px; background:none; color:#7dd3fc; border:1px solid #1c4a68; border-radius:10px; font-weight:700; cursor:pointer; margin-top:8px; }
+  .modal h2 { font-size:20px; font-weight:600; margin-bottom:4px; }
+  .modal-sub { color:#a9c2cd; font-size:14px; margin-bottom:16px; }
+  .sumrow { display:flex; justify-content:space-between; padding:4px 0; font-size:15px; }
+  .sumrow span:last-child { font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .sumrow.total { border-top:1px solid #1c4a68; margin-top:8px; padding-top:12px; font-weight:600; font-size:16px; }
+  .sumrow.total span:last-child { color:#38bdf8; }
+  .modal label { margin-top:12px; }
+  .modal input { margin-bottom:4px; }
+  .confirm { width:100%; padding:12px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-weight:600; font-size:16px; cursor:pointer; margin-top:16px; transition:background-color .15s; }
+  .confirm:hover { background:#0369a1; }
+  .ghost { width:100%; padding:12px; background:none; color:#a9c2cd; border:1px solid #1c4a68; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer; margin-top:8px; transition:border-color .15s, color .15s; }
+  .ghost:hover { border-color:#4d7a94; color:#e6f1f6; }
   .success { text-align:center; }
-  .success .big { font-size:52px; }
+  .success .check { width:56px; height:56px; margin:0 auto 16px; border:1px solid #38bdf8; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .success .check svg { width:28px; height:28px; stroke:#38bdf8; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .success h2 { margin-bottom:8px; }
+  .success .bid { color:#a9c2cd; font-size:14px; }
+  .success .bid b { color:#e6f1f6; font-weight:600; }
+  .success .sdetail { color:#a9c2cd; font-size:14px; margin-top:8px; line-height:1.6; }
+  .success .sdetail .total { font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; color:#38bdf8; font-weight:600; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>🏨 Room <span>Booking</span></h1>
-    <p class="sub">Sea Pearl Guest House · Cox's Bazar — pick your dates and book in under a minute. (Demo)</p>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M3 11 L12 4 L21 11"/><path d="M5 10 V20 H19 V10"/><path d="M2 21 C5 19.5 7 22.5 10 21 C13 19.5 15 22.5 18 21 C20 20 21 21 22 21"/></svg>
+    </div>
+    <div>
+      <h1>Sea Pearl Guest House</h1>
+      <p class="sub">Cox's Bazar &middot; Pick your dates, compare the eight rooms, and hold one with a name and phone number. (Demo)</p>
+    </div>
   </header>
 
   <div class="bar">
-    <div><label>Check-in</label><input type="date" id="checkin" onchange="onDates()"></div>
-    <div><label>Check-out</label><input type="date" id="checkout" onchange="onDates()"></div>
-    <div><label>Guests</label>
+    <div><label for="checkin">Check-in</label><input type="date" id="checkin" onchange="onDates()"></div>
+    <div><label for="checkout">Check-out</label><input type="date" id="checkout" onchange="onDates()"></div>
+    <div><label for="guests">Guests</label>
       <select id="guests" onchange="render()">
         <option value="1">1 guest</option><option value="2" selected>2 guests</option>
-        <option value="3">3 guests</option><option value="4">4 guests</option><option value="6">5+ guests</option>
+        <option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5+ guests</option>
       </select></div>
-    <div><label>Room type</label>
+    <div><label for="typeFilter">Room type</label>
       <select id="typeFilter" onchange="render()">
         <option value="All">All types</option><option>AC</option><option>Non-AC</option><option>Family</option><option>Suite</option>
       </select></div>
-    <div><label>Sort by</label>
+    <div><label for="sort">Sort by</label>
       <select id="sort" onchange="render()">
         <option value="popular">Most popular</option>
-        <option value="low">Price: Low → High</option>
-        <option value="high">Price: High → Low</option>
+        <option value="low">Price: Low &rarr; High</option>
+        <option value="high">Price: High &rarr; Low</option>
       </select></div>
   </div>
   <div class="nights" id="nightsInfo"></div>
 
   <div class="grid" id="grid"></div>
 
-  <h2 class="sec">📋 My Bookings</h2>
+  <h2 class="sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 H21"/><path d="M8 12 H21"/><path d="M8 18 H21"/><path d="M3.5 6 H3.6"/><path d="M3.5 12 H3.6"/><path d="M3.5 18 H3.6"/></svg>My bookings</h2>
   <div id="myBookings"></div>
 </div>
 
@@ -103,16 +139,26 @@
   ];
   const fmt = n => '৳' + n.toLocaleString('en-IN');
   const today = new Date();
-  const iso = d => d.toISOString().slice(0, 10);
+  // Local date string (yyyy-mm-dd) — toISOString() is UTC and gives the
+  // previous calendar day in Asia/Dhaka (UTC+6) in the early morning.
+  const iso = d => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  };
   const ciEl = document.getElementById('checkin'), coEl = document.getElementById('checkout');
   ciEl.min = iso(today); ciEl.value = iso(new Date(Date.now() + 7 * 864e5));
+  coEl.min = iso(new Date(Date.now() + 8 * 864e5));
   coEl.value = iso(new Date(Date.now() + 9 * 864e5));
 
   function nights() {
+    if (!ciEl.value || !coEl.value) return 0;
     const a = new Date(ciEl.value), b = new Date(coEl.value);
     return Math.round((b - a) / 864e5);
   }
   function onDates() {
+    if (!ciEl.value) { render(); return; }
     coEl.min = iso(new Date(new Date(ciEl.value).getTime() + 864e5));
     if (nights() < 1) { coEl.value = iso(new Date(new Date(ciEl.value).getTime() + 864e5)); }
     render();
@@ -123,13 +169,14 @@
     const service = Math.round(sub * 0.05);
     return { n, sub, service, total: sub + service };
   }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function render() {
     const guests = +document.getElementById('guests').value;
     const type = document.getElementById('typeFilter').value;
     const sort = document.getElementById('sort').value;
     const n = nights();
     document.getElementById('nightsInfo').innerHTML = n >= 1
-      ? `Your stay: <b>${n} night(s)</b> · ${ciEl.value} → ${coEl.value} · Prices below include 5% service charge`
+      ? 'Your stay: <b>' + plural(n, 'night', 'nights') + '</b> &middot; ' + ciEl.value + ' &rarr; ' + coEl.value + ' &middot; Totals include the 5% service charge'
       : 'Please pick a valid check-out date after check-in.';
     let list = ROOMS.filter(r => r.cap >= guests && (type === 'All' || r.type === type));
     if (sort === 'low') list.sort((a, b) => a.price - b.price);
@@ -137,13 +184,15 @@
     else list.sort((a, b) => b.rating - a.rating);
     document.getElementById('grid').innerHTML = list.length ? list.map(r => {
       const p = priceFor(r);
-      return `<div class="card"><div class="thumb"><img src="${r.img}" alt="${r.name}" loading="lazy"></div><div class="body">
-        <h3>${r.name}</h3>
-        <div class="meta">${r.type} · Up to ${r.cap} guest(s) · <span class="rating">★ ${r.rating.toFixed(1)}</span></div>
-        <div class="amen">${r.amen.map(a => `<span>${a}</span>`).join('')}</div>
-        <div class="price-row"><div class="price">${fmt(r.price)}<small> /night</small><div style="font-size:12.5px;color:#7dd3fc">${fmt(p.total)} for ${p.n} night(s)</div></div>
-        <button class="book" onclick="openBooking(${r.id})">Book Now</button></div>
-      </div></div>`;
+      const featured = r.id === 6 ? ' featured' : '';
+      return '<div class="card' + featured + '"><div class="thumb"><img src="' + r.img + '" alt="' + r.name + '" loading="lazy"></div><div class="body">'
+        + '<h3>' + r.name + '</h3>'
+        + '<div class="meta">' + r.type + ' &middot; Up to ' + plural(r.cap, 'guest', 'guests') + ' &middot; <span class="rating">&#9733; ' + r.rating.toFixed(1) + '</span></div>'
+        + '<div class="amen">' + r.amen.map(a => '<span>' + a + '</span>').join('') + '</div>'
+        + '<div class="price-row"><div class="price">' + fmt(r.price) + '<small> /night</small>'
+        + '<div class="receipt">' + fmt(r.price) + ' &times; ' + p.n + ' + 5% = <b>' + fmt(p.total) + '</b></div></div>'
+        + '<button class="book" onclick="openBooking(' + r.id + ')">Book now</button></div>'
+        + '</div></div>';
     }).join('') : '<div class="empty">No rooms match your search. Try fewer guests or another type.</div>';
     renderBookings();
   }
@@ -151,18 +200,18 @@
   function openBooking(id) {
     currentRoom = ROOMS.find(r => r.id === id);
     const p = priceFor(currentRoom);
-    document.getElementById('modalContent').innerHTML = `
-      <h2>${currentRoom.name}</h2>
-      <p style="color:#7dd3fc;font-size:13.5px;margin-bottom:12px">${ciEl.value} → ${coEl.value} · ${p.n} night(s)</p>
-      <div class="sumrow"><span>Room (${fmt(currentRoom.price)} × ${p.n})</span><span>${fmt(p.sub)}</span></div>
-      <div class="sumrow"><span>Service charge (5%)</span><span>${fmt(p.service)}</span></div>
-      <div class="sumrow total"><span>Total</span><span>${fmt(p.total)}</span></div>
-      <div style="margin-top:16px">
-        <input id="bkName" placeholder="Your name" style="width:100%">
-        <input id="bkPhone" placeholder="Phone number" style="width:100%">
-      </div>
-      <button class="confirm" onclick="confirmBooking()">Confirm Booking</button>
-      <button class="ghost" onclick="closeModal()">Cancel</button>`;
+    document.getElementById('modalContent').innerHTML = ''
+      + '<h2>' + currentRoom.name + '</h2>'
+      + '<p class="modal-sub">' + ciEl.value + ' &rarr; ' + coEl.value + ' &middot; ' + plural(p.n, 'night', 'nights') + '</p>'
+      + '<div class="sumrow"><span>Room (' + fmt(currentRoom.price) + ' &times; ' + p.n + ')</span><span>' + fmt(p.sub) + '</span></div>'
+      + '<div class="sumrow"><span>Service charge (5%)</span><span>' + fmt(p.service) + '</span></div>'
+      + '<div class="sumrow total"><span>Total</span><span>' + fmt(p.total) + '</span></div>'
+      + '<div style="margin-top:8px">'
+      + '<label for="bkName">Your name</label><input id="bkName" placeholder="Your name" style="width:100%" autocomplete="name">'
+      + '<label for="bkPhone">Phone number</label><input id="bkPhone" placeholder="Phone number" style="width:100%" autocomplete="tel">'
+      + '</div>'
+      + '<button class="confirm" onclick="confirmBooking()">Confirm booking</button>'
+      + '<button class="ghost" onclick="closeModal()">Cancel</button>';
     document.getElementById('overlay').classList.add('open');
   }
   function closeModal() { document.getElementById('overlay').classList.remove('open'); }
@@ -179,12 +228,12 @@
     };
     const all = getBookings(); all.unshift(booking);
     try { localStorage.setItem('rb-bookings', JSON.stringify(all)); } catch (e) {}
-    document.getElementById('modalContent').innerHTML = `
-      <div class="success"><div class="big">🎉</div>
-      <h2 style="margin:8px 0">Booking Confirmed!</h2>
-      <p style="color:#bae6fd">Booking ID: <b>${booking.id}</b></p>
-      <p style="color:#7dd3fc;font-size:14px;margin-top:6px">${booking.room}<br>${booking.checkin} → ${booking.checkout} · ${booking.nights} night(s)<br>Total: <b style="color:#e0f2fe">${fmt(booking.total)}</b> (pay at check-in)</p>
-      <button class="confirm" onclick="closeModal(); renderBookings();">Done</button></div>`;
+    document.getElementById('modalContent').innerHTML = ''
+      + '<div class="success"><div class="check"><svg viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg></div>'
+      + '<h2>Booking Confirmed</h2>'
+      + '<p class="bid">Booking ID: <b>' + booking.id + '</b></p>'
+      + '<p class="sdetail">' + booking.room + '<br>' + booking.checkin + ' &rarr; ' + booking.checkout + ' &middot; ' + plural(booking.nights, 'night', 'nights') + '<br>Total: <span class="total">' + fmt(booking.total) + '</span> (pay at check-in)</p>'
+      + '<button class="confirm" onclick="closeModal(); renderBookings();">Done</button></div>';
     render();
   }
   function cancelBooking(id) {
@@ -194,12 +243,12 @@
   }
   function renderBookings() {
     const all = getBookings();
-    document.getElementById('myBookings').innerHTML = all.length ? all.map(b => `
-      <div class="booking"><div><div class="t">${b.room} · ${b.id}</div>
-      <div class="d">${b.checkin} → ${b.checkout} · ${b.nights} night(s) · ${b.name} · ${b.phone}</div></div>
-      <div style="display:flex;gap:10px;align-items:center"><b>${fmt(b.total)}</b>
-      <button class="cancel" onclick="cancelBooking('${b.id}')">Cancel</button></div></div>`).join('')
-      : '<p style="color:#7dd3fc">No bookings yet — book a room above and it will appear here.</p>';
+    document.getElementById('myBookings').innerHTML = all.length ? all.map(b => ''
+      + '<div class="booking"><div><div class="t">' + b.room + ' &middot; ' + b.id + '</div>'
+      + '<div class="d">' + b.checkin + ' &rarr; ' + b.checkout + ' &middot; ' + plural(b.nights, 'night', 'nights') + ' &middot; ' + b.name + ' &middot; ' + b.phone + '</div></div>'
+      + '<div style="display:flex;gap:12px;align-items:center"><span class="total">' + fmt(b.total) + '</span>'
+      + '<button class="cancel" onclick="cancelBooking(\'' + b.id + '\')">Cancel</button></div></div>').join('')
+      : '<p class="nobook">No bookings yet &mdash; book a room above and it will appear here.</p>';
   }
   render();
 </script>
