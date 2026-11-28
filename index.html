@@ -147,6 +147,13 @@
     const day = String(d.getDate()).padStart(2, '0');
     return y + '-' + m + '-' + day;
   };
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // Friendly date for display — '2026-12-05' -> '5 Dec 2026'. Input values stay ISO.
+  const fmtDate = s => {
+    if (!s) return s;
+    const p = s.split('-');
+    return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
+  };
   const ciEl = document.getElementById('checkin'), coEl = document.getElementById('checkout');
   ciEl.min = iso(today); ciEl.value = iso(new Date(Date.now() + 7 * 864e5));
   coEl.min = iso(new Date(Date.now() + 8 * 864e5));
@@ -176,7 +183,7 @@
     const sort = document.getElementById('sort').value;
     const n = nights();
     document.getElementById('nightsInfo').innerHTML = n >= 1
-      ? 'Your stay: <b>' + plural(n, 'night', 'nights') + '</b> &middot; ' + ciEl.value + ' &rarr; ' + coEl.value + ' &middot; Totals include the 5% service charge'
+      ? 'Your stay: <b>' + plural(n, 'night', 'nights') + '</b> &middot; ' + fmtDate(ciEl.value) + ' &rarr; ' + fmtDate(coEl.value) + ' &middot; Totals include the 5% service charge'
       : 'Please pick a valid check-out date after check-in.';
     let list = ROOMS.filter(r => r.cap >= guests && (type === 'All' || r.type === type));
     if (sort === 'low') list.sort((a, b) => a.price - b.price);
@@ -202,7 +209,7 @@
     const p = priceFor(currentRoom);
     document.getElementById('modalContent').innerHTML = ''
       + '<h2>' + currentRoom.name + '</h2>'
-      + '<p class="modal-sub">' + ciEl.value + ' &rarr; ' + coEl.value + ' &middot; ' + plural(p.n, 'night', 'nights') + '</p>'
+      + '<p class="modal-sub">' + fmtDate(ciEl.value) + ' &rarr; ' + fmtDate(coEl.value) + ' &middot; ' + plural(p.n, 'night', 'nights') + '</p>'
       + '<div class="sumrow"><span>Room (' + fmt(currentRoom.price) + ' &times; ' + p.n + ')</span><span>' + fmt(p.sub) + '</span></div>'
       + '<div class="sumrow"><span>Service charge (5%)</span><span>' + fmt(p.service) + '</span></div>'
       + '<div class="sumrow total"><span>Total</span><span>' + fmt(p.total) + '</span></div>'
@@ -232,7 +239,7 @@
       + '<div class="success"><div class="check"><svg viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg></div>'
       + '<h2>Booking Confirmed</h2>'
       + '<p class="bid">Booking ID: <b>' + booking.id + '</b></p>'
-      + '<p class="sdetail">' + booking.room + '<br>' + booking.checkin + ' &rarr; ' + booking.checkout + ' &middot; ' + plural(booking.nights, 'night', 'nights') + '<br>Total: <span class="total">' + fmt(booking.total) + '</span> (pay at check-in)</p>'
+      + '<p class="sdetail">' + booking.room + '<br>' + fmtDate(booking.checkin) + ' &rarr; ' + fmtDate(booking.checkout) + ' &middot; ' + plural(booking.nights, 'night', 'nights') + '<br>Total: <span class="total">' + fmt(booking.total) + '</span> (pay at check-in)</p>'
       + '<button class="confirm" onclick="closeModal(); renderBookings();">Done</button></div>';
     render();
   }
@@ -245,7 +252,7 @@
     const all = getBookings();
     document.getElementById('myBookings').innerHTML = all.length ? all.map(b => ''
       + '<div class="booking"><div><div class="t">' + b.room + ' &middot; ' + b.id + '</div>'
-      + '<div class="d">' + b.checkin + ' &rarr; ' + b.checkout + ' &middot; ' + plural(b.nights, 'night', 'nights') + ' &middot; ' + b.name + ' &middot; ' + b.phone + '</div></div>'
+      + '<div class="d">' + fmtDate(b.checkin) + ' &rarr; ' + fmtDate(b.checkout) + ' &middot; ' + plural(b.nights, 'night', 'nights') + ' &middot; ' + b.name + ' &middot; ' + b.phone + '</div></div>'
       + '<div style="display:flex;gap:12px;align-items:center"><span class="total">' + fmt(b.total) + '</span>'
       + '<button class="cancel" onclick="cancelBooking(\'' + b.id + '\')">Cancel</button></div></div>').join('')
       : '<p class="nobook">No bookings yet &mdash; book a room above and it will appear here.</p>';
